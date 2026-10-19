@@ -61,3 +61,5 @@ node tests/browser-stress.mjs
 The browser suite requires Chrome/Chromium (`CHROME_BIN` can specify the executable) and a connection for pinned PDF/PPTX engines and a fixture. It covers synthetic large documents, real PDF rendering/export, text editing, history, navigation, keyboard focus, and desktop/mobile interactions. It does not claim support for every malformed, encrypted, or specialized PDF.
 
 GitHub Actions runs both checks on pull requests. Successful changes to `main` deploy to GitHub Pages. Configure the repository's Pages source as **GitHub Actions**.
+
+<!-- Pages republish trigger: restored public repository visibility, 2026-10-20. -->

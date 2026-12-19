@@ -3,6 +3,7 @@
   const PDFLIB_VERSION = "1.17.1";
   const PDFJS_URL = "https://cdn.jsdelivr.net/npm/pdfjs-dist@" + PDFJS_VERSION + "/build/pdf.min.js";
   const PDFJS_WORKER_URL = "https://cdn.jsdelivr.net/npm/pdfjs-dist@" + PDFJS_VERSION + "/build/pdf.worker.min.js";
+  const PDFJS_RESOURCE_URL = "https://cdn.jsdelivr.net/npm/pdfjs-dist@" + PDFJS_VERSION + "/";
   const PDFLIB_URL = "https://cdn.jsdelivr.net/npm/pdf-lib@" + PDFLIB_VERSION + "/dist/pdf-lib.min.js";
 
   const state = {
@@ -199,7 +200,7 @@
       document.head.appendChild(link);
     }
 
-    state.editorPromise = loadScript("./editor.js?v=19", "iWeatherPDFEditor")
+    state.editorPromise = loadScript("./editor.js?v=20", "iWeatherPDFEditor")
       .then(() => window.iWeatherPDFEditor)
       .catch((error) => {
         state.editorPromise = null;
@@ -399,7 +400,12 @@
   async function loadOnePdf(file) {
     const id = uid("doc");
     const bytes = new Uint8Array(await file.arrayBuffer());
-    const task = window.pdfjsLib.getDocument({ data: bytes });
+    const task = window.pdfjsLib.getDocument({
+      data: bytes,
+      cMapUrl: PDFJS_RESOURCE_URL + "cmaps/",
+      cMapPacked: true,
+      standardFontDataUrl: PDFJS_RESOURCE_URL + "standard_fonts/"
+    });
 
     task.onPassword = (updatePassword) => {
       const password = window.prompt("This PDF is password protected. Enter its password:");

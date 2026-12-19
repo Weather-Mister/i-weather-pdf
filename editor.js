@@ -458,7 +458,7 @@
     scheduleZoomRender();
   }
 
-  async function fitPage() {
+  async function fitPage(propagateError) {
     if (!active) return;
     finishPendingText(true);
     var current = active;
@@ -480,6 +480,7 @@
       swapRenderedPage(temp, dims);
       updateZoomLabel();
     } catch (error) {
+      if (propagateError === true) throw error;
       console.error(error);
       host().showToast("Could not fit this page.");
     }
@@ -1798,9 +1799,10 @@
       }, 220);
     }) : null;
 
+    var opening = active;
     try {
-      await fitPage();
-      if (!active || active.pageId !== pageId) return;
+      await fitPage(true);
+      if (active !== opening) return;
       active.lastWrapWidth = stageWrap.clientWidth;
       active.lastWrapHeight = stageWrap.clientHeight;
       stageWrap.classList.remove("is-initializing");
@@ -1808,9 +1810,9 @@
       updateUndoRedo();
       draw();
     } catch (error) {
-      console.error(error);
-      h.showToast("Could not open the page editor.");
+      if (active !== opening) return;
       close(false);
+      throw error;
     }
   }
 

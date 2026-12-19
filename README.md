@@ -43,6 +43,8 @@ Only the active page renders at full resolution. Sidebar thumbnails load near th
 
 Third-party engines load from CDNs, so opening PDFs initially requires a connection. There is no offline or session-recovery guarantee.
 
+PDF font CMaps and standard font data load from the same pinned PDF.js release, including support for non-embedded CJK fonts. Presentation SVGs keep their own paint settings; application icon styles are scoped to the controls. Failed initial PDF renders show a retry action instead of an empty editor.
+
 ## PDF editing limitations
 
 Added overlays are flattened on export while the original PDF page stays vector content. Existing-text replacements attempt to remove the original string and add extractable vector text. Unsupported encodings fall back to a visual background repair. Whiteout and these fallback repairs are **not secure redaction**. Scanned documents require OCR elsewhere before their text can be edited. Existing-text replacement operates on detected lines.

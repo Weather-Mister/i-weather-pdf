@@ -22,7 +22,8 @@ html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text)}
 body{min-width:300px;overflow:hidden}
 button,input{font:inherit}
 button{color:inherit}
-svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* Keep icon paint rules out of document SVGs rendered by the PPTX engine. */
+.app-shell svg,.pdf-editor-backdrop svg,.pptx-viewer-header svg,.pptx-viewer-drop svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 button:focus-visible,a:focus-visible{outline:3px solid rgba(244,196,48,.32);outline-offset:2px}
 
 .app-shell{height:100dvh;display:grid;grid-template-rows:var(--topbar) auto 1fr var(--statusbar)}
